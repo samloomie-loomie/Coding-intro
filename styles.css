@@ -5,8 +5,8 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background-color: #f5f5f5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #fffc9e 0%, #fdc8ff 45%, #c4e4ff 100%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -18,34 +18,39 @@ body {
     display: flex;
     flex-direction: row;
     gap: 24px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
 }
 
 .card {
-    background-color: #f2f1ed;
+    background-color: #fdc8ff;
     border-radius: 12px;
-    padding: 40px 32px;
+    padding: 32px 32px;
     width: 320px;
-    flex-shrink: 0;
+    flex: 1 1 280px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
 }
 
 .card-title {
-    font-size: 32px;
-    font-weight: 600;
-    color: #333;
+    font-family: poppins;
+    font-size: 20px;
+    font-weight: 800;
+    color: #be006c;
     margin-bottom: 8px;
 }
 
 .card-price {
-    font-size: 20px;
-    color: #666;
-    margin-bottom: 24px;
+    font-size: 16px;
+    color: #c77db5;
+    margin-bottom: 20px;
 }
 
 .card-content {
     margin-bottom: 32px;
+    flex: 1;
 }
 
 .includes-text {
@@ -56,27 +61,27 @@ body {
 
 .features-list {
     list-style: none;
-    padding: 0;
+    padding: 8;
 }
 
 .features-list li {
     display: flex;
     align-items: center;
-    margin-bottom: 12px;
-    font-size: 15px;
-    color: #333;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #4f4f4f;
 }
 
 .checkmark {
-    color: #4a4a4a;
-    font-size: 18px;
-    margin-right: 12px;
+    color: #4f4f4f;
+    font-size: 14px;
+    margin-right: 8px;
     font-weight: bold;
 }
 
 .download-button {
     width: fit-content;
-    background-color: #e6e5e0;
+    background-color: #ffe0ff;
     border: none;
     border-radius: 999px;
     padding: 14px 24px;
@@ -86,11 +91,116 @@ body {
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
-
 .download-button:hover {
-    background-color: #D8D6CE;
+    background-color: #ffeda7;
 }
 
 .download-button:active {
     background-color: #D8D6CE;
+}
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -16px;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation-name: confetti-fall;
+    animation-duration: 1.4s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translate3d(0, -100%, 0) rotate(0deg);
+        opacity: 1;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(0, 120vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.unicorn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    font-size: 64px;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.unicorn-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@media (max-width: 900px) {
+    body {
+        padding: 24px;
+        align-items: flex-start;
+    }
+
+    .cards-container {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    body {
+        align-items: stretch;
+        padding: 24px;
+    }
+
+    .cards-container {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    .card-title {
+        font-size: 18px;
+    }
+
+    .card-price,
+    .includes-text,
+    .features-list li {
+        font-size: 14px;
+    }
+
+    .download-button {
+        width: 100%;
+        text-align: center;
+    }
 }

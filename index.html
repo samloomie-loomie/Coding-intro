@@ -4,58 +4,136 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing Plans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="cards-container">
         <div class="card">
-            <h1 class="card-title">Hobby</h1>
-            <p class="card-price">Free</p>
+            <h1 class="card-title">Sunshine</h1>
+            <p class="card-price">Free forever
             <div class="card-content">
-                <p class="includes-text">Includes:</p>
+                <p class="includes-text">Your daily dose of sunshine:</p>
                 <ul class="features-list">
                     <li>
                         <span class="checkmark">✓</span>
-                        No credit card required
+                        Bright, cheerful interface for happy hacking
                     </li>
                     <li>
                         <span class="checkmark">✓</span>
-                        Limited Agent requests
+                        Light, sunny workloads for small projects
                     </li>
                     <li>
                         <span class="checkmark">✓</span>
-                        Limited Tab completions
+                        Perfect for testing the waters
                     </li>
                 </ul>
             </div>
-            <button class="download-button">Download</button>
+            <button class="download-button">Get Sunshine</button:primary>
         </div>
         <div class="card">
-            <h1 class="card-title">Pro</h1>
+            <h1 class="card-title">Rain</h1>
             <p class="card-price">$20/mo.</p>
             <div class="card-content">
-                <p class="includes-text">Everything in Hobby, plus:</p>
+                <p class="includes-text">For when it really pours:</p>
                 <ul class="features-list">
                     <li>
                         <span class="checkmark">✓</span>
-                        Extended limits on Agent
+                        Handles steady streams of big tasks
                     </li>
                     <li>
                         <span class="checkmark">✓</span>
-                        Unlimited Tab completions
+                        Great for day‑to‑day coding showers
                     </li>
                     <li>
                         <span class="checkmark">✓</span>
-                        Background Agents
+                        Extra capacity 
                     </li>
                     <li>
                         <span class="checkmark">✓</span>
-                        Maximum context windows
+                        Ideal for growing side projects
                     </li>
                 </ul>
             </div>
-            <button class="download-button">Get Pro</button>
+            <button class="download-button">Get Rain</button>
+        </div>
+        <div class="card">
+            <h1 class="card-title">Snow</h1>
+            <p class="card-price">$100/mo.</p>
+            <div class="card-content">
+                <p class="includes-text">For deep focus in the snow:</p>
+                <ul class="features-list">
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Quiet, powerful support for marathon builds
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Handles blizzards of concurrent work
+                    </li>
+                    <li>
+                        <span class="checkmark">✓</span>
+                        Built for teams shipping in any weather
+                    </li>
+                </ul>
+            </div>
+            <button class="download-button">Get Snow</button>
         </div>
     </div>
+
+    <div class="unicorn" aria-hidden="true">
+        🦄
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('.download-button');
+            const cards = document.querySelectorAll('.card');
+            const unicorn = document.querySelector('.unicorn');
+
+            function createConfettiBurst() {
+                const confettiContainer = document.createElement('div');
+                confettiContainer.className = 'confetti-container';
+                document.body.appendChild(confettiContainer);
+
+                const colors = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#FF6FFF', '#FFC75F'];
+                const pieces = 150;
+
+                for (let i = 0; i < pieces; i++) {
+                    const piece = document.createElement('span');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + '%';
+                    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.animationDelay = (Math.random() * 0.3) + 's';
+                    piece.style.transform = 'translate3d(0, -100%, 0) rotate(' + (Math.random() * 360) + 'deg)';
+                    confettiContainer.appendChild(piece);
+                }
+
+                setTimeout(() => {
+                    confettiContainer.remove();
+                }, 1800);
+            }
+
+            buttons.forEach(button => {
+                button.addEventListener('click', createConfettiBurst);
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    if (unicorn) {
+                        unicorn.classList.add('unicorn-visible');
+                    }
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    if (unicorn) {
+                        unicorn.classList.remove('unicorn-visible');
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 </html>
